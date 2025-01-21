@@ -1,0 +1,47 @@
+.btn {
+    margin-bottom: 0.5rem;
+    
+    &:focus {
+        @include focus();
+    }
+
+    &-chevron-right {
+        @include btn-icon("\f054");
+        align-items: center;
+    }
+
+    &-primary {
+        &.btn-chevron-right::after {
+            color: $ntg-rubine-red;
+        }
+    }
+
+    &-chevron-left {
+        @include btn-icon("\f053", $reverse: true);
+    }
+
+    &-external {
+        @include btn-icon("\f35d", $animation: false);
+
+        &:hover::after {
+            color: var(--bs-btn-hover-color);
+        }
+
+        &::after {
+            color: $ntg-rubine-red;
+        }
+    }
+
+    &-close {
+        &:focus {
+            @include focus();
+        }
+    }
+
+    &-quick-links {
+        --bs-btn-hover-bg: #{$ntg-rubine-red};
+        --bs-btn-hover-border-color: #{$ntg-rubine-red};
+        --bs-btn-hover-color: #{$white};
+        border-radius: 16px;
+    }
+}
